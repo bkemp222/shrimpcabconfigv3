@@ -135,18 +135,20 @@ function HorizontalSelector({ className, children }: { className: string; childr
 }
 
 function Header() {
+  const { config } = useConfigurator();
   return (
     <header className="brandHeader">
-      <img src={assetPath("assets/config_header.png")} alt="Build Your Shrimp" />
+      <img className="brandBanner" src={assetPath("assets/config_header.png")} alt="Build Your Shrimp" />
+      {config.screen === "configurator" && <img className="compactBrand" src={assetPath("assets/shrimp_header logo.png")} alt="Shrimp Cab Co." />}
     </header>
   );
 }
 
 function NavButton({ direction, onClick, children }: { direction: "back" | "next"; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button className={`navButton ${direction}`} onClick={onClick}>
+    <button className={`navButton ${direction}`} aria-label={direction === "back" ? "Back" : "Next"} onClick={onClick}>
       {direction === "back" && <span className="arrowIcon left" aria-hidden />}
-      {children}
+      <span className="navLabel">{children}</span>
       {direction === "next" && <span className="arrowIcon right" aria-hidden />}
     </button>
   );
@@ -280,6 +282,7 @@ function PreviewPanel({ showSpeakers = false }: { showSpeakers?: boolean }) {
 
   return (
     <section className="previewPanel">
+      <div className="cabinetBadge">{sizes[config.size].shortLabel} {liveries[config.livery].label}</div>
       <div className="previewControls">
         <NavButton direction="back" onClick={back}>
           Back
@@ -554,7 +557,13 @@ function TolexWheel({ slot, value, onChange }: { slot: 0 | 1 | 2; value: TolexCo
   const trackOffset = ref.current ? ref.current.clientHeight / 2 - itemHeight.current / 2 - trackInset.current - position.current * itemPitch.current : 0;
   const activeIndex = Math.round(position.current);
 
+  function step(direction: -1 | 1) {
+    settleTo(Math.round(position.current) + direction, reduceMotion.current ? 120 : wheelSnapDuration);
+  }
+
   return (
+    <div className="tolexReel">
+    <button className="tolexStep previous" type="button" aria-label={`Previous color for layer ${slot + 1}`} onClick={() => step(-1)} />
     <div
       className="colorWheel"
       role="listbox"
@@ -599,6 +608,8 @@ function TolexWheel({ slot, value, onChange }: { slot: 0 | 1 | 2; value: TolexCo
         })}
       </div>
     </div>
+    <button className="tolexStep following" type="button" aria-label={`Next color for layer ${slot + 1}`} onClick={() => step(1)} />
+    </div>
   );
 }
 
@@ -613,6 +624,19 @@ function TolexPanel() {
           <TolexWheel slot={slot} value={config.tolex[slot]} onChange={setTolex} />
         </section>
       ))}
+      {visibleSlots === 2 && (
+        <section className="tolexSlot unavailableTolex" aria-label="Third Tolex layer unavailable for this livery">
+          <h3>N/A</h3>
+          <div className="lockedReel" aria-hidden="true">
+            <div className="lockedSwatch">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 2v5" />
+              </svg>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -840,7 +864,7 @@ export function App() {
   const finishPreloader = useCallback(() => setPreloaderDone(true), []);
 
   return (
-    <div className={`app ${config.screen === "review" ? "reviewMode" : ""} ${preloaderDone ? "preloaderReady" : "preloaderActive"}`}>
+    <div className={`app ${config.screen === "review" ? "reviewMode" : ""} ${config.screen === "configurator" ? "configuratorMode" : ""} ${preloaderDone ? "preloaderReady" : "preloaderActive"}`}>
       <Header />
       {config.screen === "instrument" && <InstrumentSelection />}
       {config.screen === "configurator" && <ConfiguratorScreen />}

@@ -2106,6 +2106,198 @@ video {
   }
 }
 
+.brandHeader .compactBrand,
+.cabinetBadge,
+.tolexStep,
+.unavailableTolex {
+  display: none;
+}
+
+.tolexReel {
+  display: contents;
+}
+
+@media (max-width: 759px) and (orientation: portrait) {
+  .configuratorMode .brandHeader {
+    position: static;
+    padding: 7px 10px;
+    height: 48px;
+    justify-content: flex-start;
+    border: 0;
+    background: #211b1c;
+  }
+
+  .configuratorMode .brandBanner {
+    display: none;
+  }
+
+  .configuratorMode .compactBrand {
+    display: block;
+    width: 78px;
+    height: 100%;
+    filter: none;
+  }
+
+  .configuratorMode .workbench {
+    grid-template: minmax(0, 1fr) clamp(212px, 33dvh, 270px) / minmax(0, 1fr);
+  }
+
+  .configuratorMode .previewPanel {
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    container-type: size;
+    background: #0f0d12 url("../assets/instrument_select.png") center 61% / cover no-repeat;
+  }
+
+  .configuratorMode .previewPanel > .cabinetRenderer {
+    inset: auto;
+    left: 50%;
+    top: 49%;
+    width: min(113cqw, 132cqh);
+    max-width: none;
+    height: auto;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  .cabinetBadge {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto auto 0;
+    display: block;
+    padding: 4px 9px;
+    border-radius: 0 0 7px 0;
+    background: rgba(238, 236, 231, 0.88);
+    color: #211b1c;
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .configuratorMode .previewControls {
+    inset: auto 9px 14px;
+  }
+
+  .configuratorMode .previewControls .navButton {
+    width: 44px;
+    min-width: 44px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #050505;
+    color: white;
+  }
+
+  .configuratorMode .previewControls .navLabel {
+    display: none;
+  }
+
+  .configuratorMode .tabs {
+    padding: 3px 8px 0;
+    background: #050505;
+    box-shadow: none;
+  }
+
+  .configuratorMode .tabs button {
+    min-height: 31px;
+    border: 0;
+    border-radius: 7px 7px 0 0;
+    background: #c3bfb2;
+    box-shadow: none;
+    font-size: 0.85rem;
+  }
+
+  .configuratorMode .tabs button.active {
+    background: var(--paper);
+    transform: none;
+  }
+
+  .configuratorMode .tolexPanel {
+    --reel-height: clamp(72px, 15dvh, 128px);
+    --swatch-size: clamp(34px, 6.5dvh, 48px);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .tolexSlot h3 {
+    display: grid;
+    place-items: center;
+    min-height: 2.1em;
+    font-size: 0.78rem;
+  }
+
+  .tolexReel,
+  .unavailableTolex {
+    display: grid;
+    justify-items: center;
+  }
+
+  .tolexReel {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .tolexReel .colorWheel {
+    height: var(--reel-height);
+    background: transparent;
+  }
+
+  .tolexReel .colorWheel button {
+    width: var(--swatch-size);
+  }
+
+  .tolexReel .colorWheel button.active {
+    outline: 0;
+    box-shadow: inset 16px 0 24px rgba(255, 255, 255, 0.22);
+  }
+
+  .tolexReel .colorWheel button:focus-visible {
+    outline: 2px solid #211b1c;
+  }
+
+  .tolexStep {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .tolexStep::before {
+    content: "";
+    border-inline: 7px solid transparent;
+    border-bottom: 7px solid currentColor;
+  }
+
+  .tolexStep.following::before {
+    rotate: 180deg;
+  }
+
+  .unavailableTolex h3 {
+    color: #77736d;
+  }
+
+  .lockedReel {
+    display: grid;
+    place-items: center;
+    height: calc(var(--reel-height) + 48px);
+  }
+
+  .lockedSwatch {
+    display: grid;
+    place-items: center;
+    width: calc(var(--swatch-size) * 1.14);
+    aspect-ratio: 1;
+    border: 2px solid #55514d;
+    border-radius: 10px;
+    background: #d4d0ca;
+    color: #211b1c;
+  }
+}
+
 /* Startup preloader: one-time branded app readiness screen. */
 html,
 body,
